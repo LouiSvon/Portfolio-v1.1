@@ -14,7 +14,7 @@ const LOGOS = [
 const GAP = 38; // espacement de la trame, en pixels CSS
 const SIZE = 7; // taille d'un logo au repos
 const RADIUS = 160; // portée du pointeur
-const TINT = "#f3f0ea"; // --foreground ; l'opacité garde l'ensemble très discret
+const TINT = "#1c3fda"; // --foreground ; l'opacité garde l'ensemble très discret
 
 // Plans de profondeur : les logos proches sont plus grands et dérivent plus vite (parallaxe).
 const LAYERS = [

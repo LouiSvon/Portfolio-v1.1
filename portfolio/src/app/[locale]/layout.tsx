@@ -40,7 +40,7 @@ const doto = Doto({
 export const viewport: Viewport = {
   colorScheme: "dark",
   initialScale: 1,
-  themeColor: "#08080a",
+  themeColor: "#ffffff",
   width: "device-width",
 };
 
