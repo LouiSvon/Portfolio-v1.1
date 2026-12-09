@@ -2,14 +2,15 @@
 @import "./styles/badges.css";
 
 :root {
-  /* Charte Wehack : fond blanc, bleu roi #1C3FDA pour les titres, le texte et les accents.
-     Contrastes calculés par script : bleu sur blanc 7,57:1 ; texte secondaire #3A4FC6 ; texte tertiaire #5565C4 : 5,19:1 sur blanc, 4,72:1 sur la surface. */
+  /* Charte Wehack : fond blanc, bleu roi #1C3FDA pour les titres, les liens, les boutons et les accents ; texte courant en ardoise #1F242C (celle du logo Wehack).
+     Contrastes calculés par script : bleu sur blanc 7,57:1 ; ardoise sur blanc 15,59:1 ; texte secondaire #475066 : 8,05:1 ; texte tertiaire #5B6477 : 5,94:1 sur blanc, 5,41:1 sur la surface. */
   color-scheme: light;
   --background: #ffffff;
   --surface: #f1f4fe;
-  --foreground: #1c3fda;
-  --secondary: #3a4fc6;
-  --tertiary: #5565c4;
+  --foreground: #1f242c;
+  --heading: #1c3fda;
+  --secondary: #475066;
+  --tertiary: #5b6477;
   --border: #d2d9f8;
   --accent: #1c3fda;
   --accent-strong: #1c3fda; /* fond des boutons pleins : texte blanc à 7,57:1 */
@@ -19,8 +20,8 @@
   --accent-violet-soft: color-mix(in srgb, var(--accent-violet) 14%, transparent);
   --cta-size: clamp(2.6rem, 1rem + 7vw, 7rem); /* grand titre d'appel (.cta-xl) et espacements qui en dépendent */
   --badge-bg: #eef2fe;
-  --badge-technology-fallback: #5565c4;
-  --language-fallback: #5565c4;
+  --badge-technology-fallback: #5b6477;
+  --language-fallback: #5b6477;
 }
 
 @theme inline {
@@ -1206,6 +1207,7 @@ h1, h2, .display {
   --background: #1c3fda;
   --surface: #1530b0;
   --foreground: #ffffff;
+  --heading: #ffffff;
   --secondary: #e3e8fc;
   --tertiary: #cad2ef;
   --border: rgba(255, 255, 255, 0.3);
@@ -1354,7 +1356,7 @@ h1, h2, .display {
 }
 .mac-stops { position: absolute; inset: 0 0 3.6cqw; }
 .mac-stop { position: absolute; width: 0; height: 0; }
-.mac-stop-btn { position: absolute; left: -10cqw; top: -0.65cqw; display: flex; width: 20cqw; flex-direction: column; align-items: center; gap: 0.7cqw; cursor: pointer; }
+.mac-stop-btn { position: absolute; left: -3.1cqw; top: -0.65cqw; display: flex; width: 6.2cqw; flex-direction: column; align-items: center; gap: 0.7cqw; cursor: pointer; }
 .mac-stop-dot {
   width: 1.3cqw;
   height: 1.3cqw;
@@ -1373,7 +1375,8 @@ h1, h2, .display {
   opacity: clamp(0, (var(--walked) - var(--ti)) * 60 + 1, 1);
 }
 .mac-stop[data-current] .mac-stop-dot::after { box-shadow: 0 0 0 0.4cqw color-mix(in srgb, var(--accent-violet) 35%, transparent); }
-.mac-stop-label { display: flex; flex-direction: column; align-items: center; margin-top: 1.7cqw; font-size: 0.95cqw; line-height: 1.25; color: var(--tertiary); text-align: center; }
+/* 13 repères sur la frise : chaque libellé tient dans l'écart entre deux repères (6,4cqw) et passe à la ligne au lieu de chevaucher son voisin. */
+.mac-stop-label { display: flex; flex-direction: column; align-items: center; width: 100%; text-wrap: balance; margin-top: 1.7cqw; font-size: 0.86cqw; line-height: 1.25; color: var(--tertiary); text-align: center; }
 .mac-stop-label b { font-weight: 600; color: var(--secondary); }
 .mac-stop[data-current] .mac-stop-label b { color: var(--foreground); }
 /* Cadre du chemin (sans la bande des libellés), conteneur de taille pour placer le marcheur en cqw / cqh. */
@@ -1770,3 +1773,10 @@ a.study-school:hover { color: var(--accent); }
 
 /* Décors des panneaux de projet : ils laissent passer le clic vers le lien étiré de la carte. */
 .proj-dots, .proj-num, .proj-kind, .proj-glow, .media-slot.is-empty { pointer-events: none; }
+
+/* Titres en bleu roi ; le texte courant, les libellés et le formulaire restent en ardoise. */
+h1, h2, h3,
+.hero-name, .page-title, .section-title, .cta-xl, .panel-title, .proj-title, .showcase-title, .mac-role, .display {
+  color: var(--heading);
+}
+.eyebrow { color: var(--tertiary); }
