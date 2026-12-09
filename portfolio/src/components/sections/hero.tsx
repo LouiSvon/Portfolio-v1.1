@@ -19,7 +19,6 @@ export function HeroSection({ locale }: { locale: Locale }) {
   return (
     <section id="accueil" className="hero-screen" aria-labelledby="accueil-titre">
       <div className="hero-bg" aria-hidden="true">
-        <div className="hero-glow" />
         <LogoStars />
       </div>
 

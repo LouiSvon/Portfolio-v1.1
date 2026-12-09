@@ -5,12 +5,12 @@ import type { FilterItem } from "@/components/ui/project-filter";
 
 // Couleurs des panneaux des dépôts (les projets phares gardent les leurs).
 const PANEL_COLORS: [string, string][] = [
-  ["#4f8cff", "#9b6bff"],
-  ["#2ee6a6", "#00b3ff"],
-  ["var(--accent-violet)", "#ff3d7f"],
-  ["var(--accent-violet)", "#4dd0ff"],
-  ["var(--accent-violet)", "#ff6b9a"],
-  ["#3ddc84", "#4d8dff"],
+  ["#1c3fda", "#5b7cff"],
+  ["#1530b0", "#3d5cf0"],
+  ["#1c3fda", "#8aa0ff"],
+  ["#1530b0", "#5b7cff"],
+  ["#2444d6", "#7a93ff"],
+  ["#1c3fda", "#3d5cf0"],
 ];
 
 function toScene(project: Project, index: number, locale: Locale): Scene {

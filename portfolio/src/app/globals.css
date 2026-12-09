@@ -2,23 +2,25 @@
 @import "./styles/badges.css";
 
 :root {
-  color-scheme: dark;
-  --background: #08080a;
-  --surface: #111114;
-  --foreground: #f3f0ea;
-  --secondary: #aaa69e;
-  --tertiary: #8e8a83;
-  --border: #232327;
-  --accent: #4d8dff;
-  --accent-strong: #2563eb; /* fond des boutons pleins : texte blanc à 5,2:1 */
-  --accent-soft: rgba(77, 141, 255, 0.14);
-  /* Violet d'accent, voisin de l'indigo, accordé au bleu : 6,2:1 sur le fond. Seule définition du violet. */
-  --accent-violet: #8b7dff;
+  /* Charte Wehack : fond blanc, bleu roi #1C3FDA pour les titres, le texte et les accents.
+     Contrastes calculés par script : bleu sur blanc 7,57:1 ; texte secondaire #3A4FC6 ; texte tertiaire #5565C4 : 5,19:1 sur blanc, 4,72:1 sur la surface. */
+  color-scheme: light;
+  --background: #ffffff;
+  --surface: #f1f4fe;
+  --foreground: #1c3fda;
+  --secondary: #3a4fc6;
+  --tertiary: #5565c4;
+  --border: #d2d9f8;
+  --accent: #1c3fda;
+  --accent-strong: #1c3fda; /* fond des boutons pleins : texte blanc à 7,57:1 */
+  --accent-soft: rgba(28, 63, 218, 0.1);
+  /* Second accent : le bleu profond de la charte (10,09:1 sur blanc). Même nom qu'avant : seule définition. */
+  --accent-violet: #1530b0;
   --accent-violet-soft: color-mix(in srgb, var(--accent-violet) 14%, transparent);
   --cta-size: clamp(2.6rem, 1rem + 7vw, 7rem); /* grand titre d'appel (.cta-xl) et espacements qui en dépendent */
-  --badge-bg: #1b1b1f;
-  --badge-technology-fallback: #aaa69e;
-  --language-fallback: #aaa69e;
+  --badge-bg: #eef2fe;
+  --badge-technology-fallback: #5565c4;
+  --language-fallback: #5565c4;
 }
 
 @theme inline {
@@ -52,7 +54,7 @@ body {
 
 /* Surfaces du navigateur aux couleurs du site */
 html {
-  scrollbar-color: #3a3a40 var(--background);
+  scrollbar-color: #b9c4f3 var(--background);
   caret-color: var(--accent);
   accent-color: var(--accent);
 }
@@ -107,7 +109,7 @@ a, button, .badge, [class*="border-accent"], [class*="text-accent"] {
 }
 .card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  box-shadow: 0 6px 20px rgba(28,63,218,0.14);
 }
 
 /* Scroll fade-in */
@@ -132,7 +134,7 @@ a, button, .badge, [class*="border-accent"], [class*="text-accent"] {
   border: 1px solid var(--border);
   border-radius: 1.25rem;
   padding: 1.25rem;
-  box-shadow: 0 20px 50px -12px rgba(0,0,0,0.7);
+  box-shadow: 0 20px 50px -12px rgba(28,63,218,0.25);
   z-index: 100;
   animation: panel-in var(--dur-fast) var(--ease-out);
 }
@@ -442,8 +444,7 @@ h1, h2, .display {
   padding: 0.35rem 1rem 0.35rem 0.35rem;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--surface);
 }
 .avail-pill img { border-radius: 999px; }
 /* Portrait masqué sur petit écran : la pastille garde une marge égale. */
@@ -479,15 +480,6 @@ h1, h2, .display {
   height: 100%;
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 25%, transparent 80%);
   mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 25%, transparent 80%);
-}
-.hero-glow {
-  position: absolute;
-  left: 50%;
-  top: 38%;
-  width: min(70rem, 140vw);
-  aspect-ratio: 2 / 1;
-  translate: -50% -50%;
-  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%);
 }
 .hero-name {
   font-weight: 700;
@@ -859,7 +851,6 @@ h1, h2, .display {
   }
   .availability-dot,
   .availability-dot::after,
-  .hero-glow,
   .proj-visual::before,
   .proj-visual::after { animation: none; }
   .reveal-line > span,
@@ -1014,8 +1005,8 @@ h1, h2, .display {
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background:
-    radial-gradient(120% 90% at 85% 10%, hsl(var(--h) 90% 62% / 0.38), transparent 60%),
-    radial-gradient(90% 80% at 10% 100%, hsl(calc(var(--h) + 60) 85% 55% / 0.3), transparent 65%),
+    radial-gradient(120% 90% at 85% 10%, hsl(228 85% 60% / 0.38), transparent 60%),
+    radial-gradient(90% 80% at 10% 100%, hsl(215 85% 58% / 0.3), transparent 65%),
     var(--surface);
 }
 .blog-visual::after {
@@ -1211,14 +1202,25 @@ h1, h2, .display {
   overflow: hidden;
   border-radius: 0.9rem;
   border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
-  background: #000;
+  /* L'écran du Mac est un îlot en bleu roi : texte blanc, mêmes noms de jetons que le reste du site (contrastes : blanc 7,57:1, texte atténué 5,04:1). */
+  --background: #1c3fda;
+  --surface: #1530b0;
+  --foreground: #ffffff;
+  --secondary: #e3e8fc;
+  --tertiary: #cad2ef;
+  --border: rgba(255, 255, 255, 0.3);
+  --accent: #ffffff;
+  --accent-strong: #ffffff;
+  --accent-violet: #cad2ef;
+  background: var(--background);
+  color: var(--foreground);
 }
 .mac-bezel {
   position: absolute;
   inset: -0.9rem;
   border-radius: 1.5rem;
   border: 1px solid color-mix(in srgb, var(--foreground) 22%, transparent);
-  background: #050507;
+  background: #0f2380;
 }
 .mac-bezel::after {
   content: '';
@@ -1229,7 +1231,7 @@ h1, h2, .display {
   height: 0.35rem;
   translate: -50% 0;
   border-radius: 50%;
-  background: #1b1b22;
+  background: #0a1a66;
 }
 .mac-base {
   position: absolute;
@@ -1239,7 +1241,7 @@ h1, h2, .display {
   height: 0.9rem;
   margin-top: 0.9rem;
   border-radius: 0 0 1.2rem 1.2rem;
-  background: linear-gradient(#2a2a31, #101014);
+  background: linear-gradient(#1530b0, #0f2380);
   border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
   border-top: 0;
 }
@@ -1252,7 +1254,7 @@ h1, h2, .display {
   height: 0.35rem;
   translate: -50% 0;
   border-radius: 0 0 0.5rem 0.5rem;
-  background: #0a0a0d;
+  background: #0a1a66;
 }
 /* Ouverture liée au défilement : le Mac se redresse et grandit, le titre s'efface, cadre et socle aussi.
    Repli (navigateur sans support, ex. Firefox stable en 2026) : Mac déjà ouvert, titre caché derrière. */
@@ -1286,7 +1288,7 @@ h1, h2, .display {
   height: 3.1cqw;
   padding-inline: 1.4cqw;
   border-bottom: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
-  background: #111114;
+  background: var(--surface);
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.9cqw;
   color: var(--tertiary);
@@ -1297,7 +1299,7 @@ h1, h2, .display {
 .mac-lights i:nth-child(1) { background: #ff5f57; }
 .mac-lights i:nth-child(2) { background: #febc2e; }
 .mac-lights i:nth-child(3) { background: #28c840; }
-.mac-url { padding: 0.35cqw 2cqw; border-radius: 999px; background: #1c1c21; color: var(--secondary); }
+.mac-url { padding: 0.35cqw 2cqw; border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: var(--secondary); }
 .mac-count { color: var(--secondary); }
 .mac-body {
   display: grid;
@@ -1358,7 +1360,7 @@ h1, h2, .display {
   height: 1.3cqw;
   border: 2px solid color-mix(in srgb, var(--foreground) 40%, transparent);
   border-radius: 50%;
-  background: #000;
+  background: var(--background);
 }
 /* Repère atteint : s'allume quand le trait (--walked) arrive à sa position (--ti), pas avant. */
 .mac-stop-dot { position: relative; }
